@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+.env
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Data & large artifacts (keep data/ folder, ignore contents)
+data/*
+!data/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# Models / caches
+*.pt
+*.pth
+*.joblib
+*.bin
+*.onnx
+.cache/
+huggingface/
+transformers_cache/
+
+# Experiment logs
+wandb/
+runs/
+*.log
+.ipynb_checkpoints/
+
+# Notebooks (optional local)
+*.ipynb

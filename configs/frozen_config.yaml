@@ -1,0 +1,71 @@
+# =============================================================================
+# Frozen-backbone arm defaults
+# Source: frozen experiment hyperparameters (architecture + frozen training).
+# Fine-tune keys in the original monolith are intentionally omitted here.
+# =============================================================================
+
+# ---- data ----
+data_path: ./data/mental_health.csv
+text_col: urdu_tweet
+label_col: label
+output_dir: ./outputs/frozen
+
+# ---- reproducibility ----
+seeds: [42, 43, 44, 45, 46]
+run_multiseed: true
+run_ensemble_ablation: true
+# Expand all 15 classifier subsets only for these two requested ablation
+# backbones; other backbones still run the fixed full ensemble.
+ensemble_ablation_backbones: [labse, dunbaa_bert_32k]
+
+# ---- which frozen backbones to run (keys from configs/backbones.yaml) ----
+# Leave empty / null to run all candidates.
+backbones: null
+
+# ---- embeddings (frozen backbone, extract once per backbone) ----
+max_len: 65
+embed_batch_size: 64
+trust_remote_code: true
+
+# ---- attention + DNN classifier head ----
+attn_heads: 4
+attn_layers: 2
+dnn_hidden: [384, 128]
+dropout: 0.45
+attn_dropout: 0.1
+focal_gamma: 2.0
+
+# ---- DNN head training (backbone frozen; embeddings precomputed) ----
+epochs: 50
+batch_size: 64
+lr: 1.0e-3
+weight_decay: 1.0e-2
+early_stop_patience: 5
+early_stop_monitor: val_loss
+early_stop_min_delta: 1.0e-4
+train_noise_std: 0.01
+
+# ---- splits ----
+train_frac: 0.70
+val_frac: 0.15
+test_frac: 0.15
+
+# ---- ML ensemble ----
+svc_max_iter: 3000
+verify_voting_every_seed: true
+
+# ---- statistical tests ----
+n_bootstrap: 1000
+
+# ---- efficiency profiling (dummy-batch latency / throughput) ----
+profile_efficiency: true
+benchmark_batch_sizes: [1, 8, 32]
+latency_trials: 30
+coverage_sample_size: 500
+
+# ---- wandb (optional) ----
+use_wandb: false
+wandb_project: urdu-mental-health-hybrid-ensemble
+wandb_entity: null
+wandb_run_name: frozen-attn-dnn-multiseed-ablation
+wandb_api_key: ""

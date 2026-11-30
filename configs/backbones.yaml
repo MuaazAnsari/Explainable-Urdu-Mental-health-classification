@@ -1,0 +1,49 @@
+# Candidate transformer backbones used by the frozen and fine-tuned arms.
+# Keys are referenced by --backbones / finetune_backbones CLI flags and YAML.
+
+backbones:
+  - key: mpnet_multilingual
+    name: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+    display_name: "Multilingual MPNet (paraphrase-tuned)"
+    embed_dim: 768
+    approx_params_millions: 278
+
+  - key: multilingual_e5_base
+    name: intfloat/multilingual-e5-base
+    display_name: "Multilingual E5 Base (contrastively tuned)"
+    embed_dim: 768
+    approx_params_millions: 278
+
+  - key: bge_m3
+    name: BAAI/bge-m3
+    display_name: "BGE-M3 (multi-granularity)"
+    embed_dim: 1024
+    approx_params_millions: 567
+
+  - key: labse
+    name: sentence-transformers/LaBSE
+    display_name: "LaBSE (Language-agnostic BERT)"
+    embed_dim: 768
+    approx_params_millions: 471
+
+  - key: xlmr_base
+    name: xlm-roberta-base
+    display_name: "XLM-RoBERTa Base (multilingual)"
+    embed_dim: 768
+    approx_params_millions: 278
+
+  - key: mbert
+    name: bert-base-multilingual-cased
+    display_name: "mBERT (multilingual BERT, cased)"
+    embed_dim: 768
+    approx_params_millions: 178
+
+  - key: dunbaa_bert_32k
+    name: DunbaaBERT/DunbaaBERT_32k_base
+    display_name: "DunbaaBERT 32k Base"
+    embed_dim: 768
+
+  - key: roberta_urdu_small
+    name: urduhack/roberta-urdu-small
+    display_name: "UrduHack RoBERTa Small"
+    embed_dim: 768

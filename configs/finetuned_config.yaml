@@ -1,0 +1,64 @@
+# =============================================================================
+# Fine-tuned end-to-end arm defaults
+# Source: finetuned_code hyperparameters (actual fine-tune run).
+# Architecture (attention pool + fused DNN) matches the frozen arm.
+# =============================================================================
+
+# ---- data ----
+data_path: ./data/mental_health.csv
+text_col: urdu_tweet
+label_col: label
+output_dir: ./outputs/finetuned
+
+# ---- which backbones to fine-tune end-to-end ----
+finetune_backbones:
+  - mpnet_multilingual
+  - multilingual_e5_base
+
+# ---- multi-seed fine-tuning ----
+finetune_seeds: [42, 43, 44, 45, 46]
+run_ensemble_ablation: true
+ensemble_ablation_backbones: [labse, dunbaa_bert_32k]
+
+# ---- fine-tuning schedule ----
+finetune_epochs: 50
+finetune_batch_size: 32
+finetune_lr_backbone: 2.0e-5
+finetune_lr_head: 2.0e-4
+finetune_weight_decay: 0.01
+finetune_early_stop_patience: 5
+finetune_max_len: 65
+early_stop_min_delta: 1.0e-4
+trust_remote_code: true
+use_amp: true
+
+# ---- attention + DNN classifier head (same architecture as frozen arm) ----
+attn_heads: 4
+attn_layers: 2
+dnn_hidden: [384, 128]
+dropout: 0.45
+attn_dropout: 0.1
+focal_gamma: 2.0
+
+# ---- splits ----
+train_frac: 0.70
+val_frac: 0.15
+test_frac: 0.15
+
+# ---- ML ensemble ----
+svc_max_iter: 3000
+
+# ---- statistical tests ----
+n_bootstrap: 1000
+
+# ---- efficiency profiling (dummy-batch latency / throughput) ----
+profile_efficiency: true
+benchmark_batch_sizes: [1, 8, 32]
+latency_trials: 30
+
+# ---- wandb (optional) ----
+use_wandb: false
+wandb_project: q1-urdu-mental-health-ensemble
+wandb_entity: null
+wandb_run_name: finetuned-multibackbone-ablation
+wandb_api_key: ""
